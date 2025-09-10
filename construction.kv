@@ -1,0 +1,122 @@
+#:kivy 1.11.1
+#:import datetime datetime.datetime
+
+<ProjectItem@BoxLayout>:
+    project_name: ""
+    project_date: ""
+    project_budget: ""
+    project_profit: ""
+    orientation: 'vertical'
+    size_hint_y: None
+    height: 100
+    padding: 10
+    spacing: 5
+    
+    Label:
+        text: "Projet: " + root.project_name + " - Date: " + root.project_date
+        font_size: 16
+        size_hint_y: 0.5
+        text_size: self.width, None
+        
+    Label:
+        text: "Budget: " + root.project_budget + " € - Profit: " + root.project_profit + " €"
+        font_size: 14
+        size_hint_y: 0.5
+        text_size: self.width, None
+
+<MainScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+        
+        Label:
+            text: "Application de Calcul de Profit"
+            font_size: 24
+            size_hint_y: 0.3
+            
+        Button:
+            text: "Nouveau Projet"
+            on_press: root.manager.current = 'project'
+            size_hint_y: 0.2
+            
+        Button:
+            text: "Historique des Projets"
+            on_press: 
+                root.manager.current = 'history'
+                app.root.get_screen('history').update_history()
+            size_hint_y: 0.2
+
+<ProjectScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+        
+        Label:
+            text: "Nouveau Projet"
+            font_size: 24
+            size_hint_y: 0.1
+            
+        TextInput:
+            id: project_name
+            hint_text: "Nom du projet"
+            size_hint_y: 0.1
+            
+        TextInput:
+            id: market_budget
+            hint_text: "Budget du marché (€)"
+            input_filter: 'float'
+            size_hint_y: 0.1
+            
+        TextInput:
+            id: employee_salary
+            hint_text: "Salaires des employés (€)"
+            input_filter: 'float'
+            size_hint_y: 0.1
+            
+        TextInput:
+            id: product_costs
+            hint_text: "Frais des produits (€)"
+            input_filter: 'float'
+            size_hint_y: 0.1
+            
+        Label:
+            id: result_label
+            text: ""
+            size_hint_y: 0.1
+            
+        Button:
+            text: "Calculer le Profit"
+            on_press: 
+                result_label.text = app.calculate_profit(project_name.text, market_budget.text, employee_salary.text, product_costs.text)
+            size_hint_y: 0.1
+            
+        Button:
+            text: "Retour"
+            on_press: root.manager.current = 'main'
+            size_hint_y: 0.1
+
+<HistoryScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+        
+        Label:
+            text: "Historique des Projets"
+            font_size: 24
+            size_hint_y: 0.1
+            
+        ScrollView:
+            GridLayout:
+                id: history_container
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 10
+                
+        Button:
+            text: "Retour"
+            on_press: root.manager.current = 'main'
+            size_hint_y: 0.1
